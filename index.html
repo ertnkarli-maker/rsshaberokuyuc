@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Süper Loto Tahmin — Doğa, Takip, Kara Liste</title>
+  <style>
+    :root {
+      --bg: #f4eef0;
+      --surface: #ffffff;
+      --surface-tint: #fbf7f8;
+      --ink: #241016;
+      --muted: #6c5059;
+      --line: #decbd1;
+      --cherry: #7c263d;
+      --cherry-deep: #531526;
+      --cherry-soft: #f5e2e7;
+      --mustard: #d49b1a;
+      --mustard-deep: #a57409;
+      --mustard-soft: #fdf4dc;
+      --nature: #236449;
+      --nature-soft: #e4f3ec;
+      --shadow-sm: 0 3px 0 #cbb2ba, 0 6px 14px rgba(36, 16, 22, 0.08);
+      --shadow-btn: 0 4px 0 #531526, 0 7px 14px rgba(83, 21, 38, 0.24);
+      --shadow-mustard: 0 4px 0 #a57409, 0 7px 14px rgba(165, 116, 9, 0.25);
+      --shadow-chip: 0 3px 0 #c9b2b9, 0 4px 8px rgba(36, 16, 22, 0.07);
+    }
+
+    body.dark {
+      --bg: #242629;
+      --surface: #303338;
+      --surface-tint: #373b41;
+      --ink: #f1f2f4;
+      --muted: #b5b9c0;
+      --line: #494e56;
+      --cherry: #a13754;
+      --cherry-deep: #782239;
+      --cherry-soft: #482832;
+      --mustard: #e3ae2e;
+      --mustard-deep: #8c6207;
+      --mustard-soft: #473d24;
+      --nature: #39916b;
+      --nature-soft: #213c31;
+      --shadow-sm: 0 3px 0 #191b1e, 0 6px 14px rgba(0, 0, 0, 0.35);
+      --shadow-chip: 0 3px 0 #191b1e, 0 4px 8px rgba(0, 0, 0, 0.28);
+    }
+
+
+    body.dark button {
+      background: linear-gradient(180deg, #434850 0%, #32363c 100%);
+      color: #f5f6f8;
+      border: 1px solid #666d78;
+      box-shadow: 0 3px 0 #17191c, 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+    body.dark button:hover {
+      background: linear-gradient(180deg, #4d535c 0%, #3b4047 100%);
+      border-color: #828a97;
+    }
+    body.dark button.primary {
+      background: linear-gradient(180deg, #f3c84a 0%, #c89114 100%);
+      border-color: #ffe28c;
+      color: #1b1506;
+      box-shadow: 0 3px 0 #5e4204, 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+    body.dark button.cherry {
+      background: linear-gradient(180deg, #b64060 0%, #741e35 100%);
+      border-color: #f0be3b;
+      color: #fff6dc;
+      box-shadow: 0 3px 0 #340a15, 0 6px 14px rgba(0, 0, 0, 0.48);
+    }
+    body.dark button.nature {
+      background: linear-gradient(180deg, #3da076 0%, #1f6346 100%);
+      border-color: #8fd4b6;
+      color: #f4fff9;
+      box-shadow: 0 3px 0 #0f3324, 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+    body.dark button.soft-del {
+      background: linear-gradient(180deg, #5c2b38 0%, #3e1b24 100%);
+      border-color: #a45368;
+      color: #ffe3ea;
+      box-shadow: 0 3px 0 #210c12, 0 6px 12px rgba(0, 0, 0, 0.42);
+    }
+    body.dark button.active,
+    body.dark .count-pill.active,
+    body.dark .board-mode-pill.active-lucky {
+      background: linear-gradient(180deg, #f5cf58 0%, #c58d10 100%);
+      border-color: #fff0b8;
+      color: #191305;
+      box-shadow: 0 3px 0 #5c4003, 0 6px 14px rgba(0, 0, 0, 0.5);
+    }
+    body.dark .board-mode-pill.active-ban {
+      background: linear-gradient(180deg, #8a2f48 0%, #3b101c 100%);
+      border-color: #f29ab2;
+      color: #fff0f4;
+      box-shadow: 0 3px 0 #1f060d, 0 6px 14px rgba(0, 0, 0, 0.52);
+    }
+    body.dark .num-btn {
+      background: linear-gradient(180deg, #434850 0%, #31353b 100%);
+      color: #f2f4f7;
+      border-color: #656c77;
+      box-shadow: 0 3px 0 #16181b, 0 5px 10px rgba(0, 0, 0, 0.42);
+    }
+    body.dark .num-btn.lucky {
+      background: linear-gradient(180deg, #f5cf58 0%, #c58d10 100%);
+      border-color: #ffe594;
+      color: #1b1506;
+    }
+    body.dark .num-btn.predicted {
+      background: linear-gradient(180deg, #b64060 0%, #741e35 100%);
+      border-color: #f3c442;
+      color: #fff8e4;
+    }
+    body.dark .num-btn.banned {
+      background: linear-gradient(180deg, #69283a 0%, #2d0d16 100%);
+      border-color: #b55b73;
+      color: #ffdce5;
+      opacity: 0.92;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(212, 155, 26, 0.14), transparent 36%),
+        radial-gradient(circle at 0% 12%, rgba(124, 38, 61, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, var(--cherry-deep) 0%, var(--cherry) 100%);
+      color: #fff;
+      border-bottom: 3px solid var(--mustard);
+      box-shadow: 0 8px 22px rgba(83, 21, 38, 0.28);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      width: 14px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f3be3b 0%, var(--mustard) 100%);
+      box-shadow: 0 2px 0 var(--mustard-deep);
+    }
+
+    h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.015em; }
+    .subtitle { font-size: 12px; opacity: 0.9; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-tint) 100%);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-chip);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    button:active { transform: translateY(2px); }
+
+    button.primary {
+      background: linear-gradient(180deg, #f1c64b 0%, var(--mustard) 100%);
+      border-color: #f6d77a;
+      color: #1c1607;
+      box-shadow: var(--shadow-mustard);
+    }
+
+    button.cherry {
+      background: linear-gradient(180deg, #9d3451 0%, var(--cherry-deep) 100%);
+      border-color: var(--mustard);
+      color: #fff5d6;
+      box-shadow: var(--shadow-btn);
+    }
+
+    button.nature {
+      background: linear-gradient(180deg, #2e7d5b 0%, var(--nature) 100%);
+      border-color: #7cc5a4;
+      color: #fff;
+    }
+
+    button.soft-del {
+      background: var(--cherry-soft);
+      border-color: var(--line);
+      color: var(--cherry-deep);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-tint) 100%);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--cherry);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel.nature-top { border-top-color: var(--nature); }
+    .panel.mustard-top { border-top-color: var(--mustard); }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .panel-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    .mode-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .multi-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .multi-count-group { display: inline-flex; gap: 6px; align-items: center; }
+
+    .count-pill.active {
+      background: linear-gradient(180deg, #9d3451 0%, var(--cherry-deep) 100%);
+      border-color: var(--mustard);
+      color: #fff5d6;
+    }
+
+    .board-mode-bar, .lucky-bar, .ban-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .board-mode-pill.active-lucky {
+      background: linear-gradient(180deg, #f5cc53 0%, var(--mustard) 100%);
+      border-color: var(--mustard-deep);
+      color: #1c1607;
+    }
+
+    .board-mode-pill.active-ban {
+      background: linear-gradient(180deg, #6e2639 0%, #2c0b14 100%);
+      border-color: #d97a93;
+      color: #ffe8ee;
+    }
+
+    input[type="number"], input[type="text"], input[type="url"], select {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .lucky-chips, .ban-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-height: 32px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--mustard-soft);
+      color: var(--mustard-deep);
+      border: 1px solid #e6c66d;
+    }
+
+    .chip.ban { background: #3a1620; color: #ffd9e3; border-color: #9e475e; }
+    body.dark .chip.ban { background: #471c28; color: #ffe3ea; border-color: #b85b74; }
+
+    .chip button {
+      padding: 0 4px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      color: inherit;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .num-btn {
+      height: 44px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num-btn.lucky {
+      background: linear-gradient(180deg, #f5cc53 0%, var(--mustard) 100%);
+      border-color: var(--mustard-deep);
+      color: #1c1607;
+    }
+
+    .num-btn.predicted {
+      background: linear-gradient(180deg, #a23956 0%, var(--cherry-deep) 100%);
+      border-color: var(--mustard);
+      color: #fff5d6;
+    }
+
+    .num-btn.banned {
+      background: linear-gradient(180deg, #5c2333 0%, #260b12 100%);
+      border-color: #964258;
+      color: #f3b8c8;
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+
+    .coupon-box {
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .balls { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+
+    .ball {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      border: 2px solid var(--line);
+      background: var(--surface-tint);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ball.lucky {
+      background: linear-gradient(180deg, #f7d365 0%, var(--mustard) 100%);
+      border-color: var(--mustard-deep);
+      color: #1d1607;
+    }
+
+    .ball.predicted {
+      background: linear-gradient(180deg, #a93b59 0%, var(--cherry-deep) 100%);
+      border-color: #f3c442;
+      color: #fff8e4;
+    }
+
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-weight: 700; }
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .legend .l-lucky::before { background: var(--mustard); }
+    .legend .l-pred::before { background: var(--cherry); }
+    .legend .l-ban::before { background: #4a1523; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .metric {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .metric strong { display: block; font-size: 16px; margin-top: 2px; }
+
+    .columns-list, .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+
+    .column-row, .history-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: var(--surface-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .column-top, .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .overlap-pill, .schedule-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11px;
+      background: var(--mustard-soft);
+      color: var(--mustard-deep);
+      border: 1px solid #e6c66d;
+    }
+    .overlap-pill.low { background: var(--nature-soft); color: var(--nature); }
+
+    .badge { padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 11px; }
+    .badge.doga { background: var(--nature-soft); color: var(--nature); }
+    .badge.takip { background: var(--mustard-soft); color: var(--mustard-deep); }
+
+    .check-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .check-row input { width: 58px; text-align: center; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .field input { width: 100%; font-weight: 600; }
+
+    .firebase-log {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--cherry-deep);
+      color: #fff;
+      border: 2px solid var(--mustard);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .disclaimer { font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <div>
+          <h1>Süper Loto Tahmin</h1>
+          <div class="subtitle">1–60 arası 6 numara · Şanslı kilitleme, kara liste, çoklu kolon &amp; takip</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="darkToggle" type="button">🌙 Gece</button>
+        <button id="exportJsonBtn" type="button">JSON İndir</button>
+        <button id="importJsonBtn" type="button">JSON Yükle</button>
+        <input id="importJsonInput" type="file" accept="application/json" style="display:none;" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-label="Tahmin Motoru">
+      <div class="panel-head">
+        <h2>Tahmin Butonları</h2>
+        <div class="mode-toolbar">
+          <button id="predictDogaBtn" class="nature" type="button">🌿 Doğa Tahmin</button>
+          <button id="predictTakipBtn" class="primary" type="button">📊 Takip Tahmin</button>
+        </div>
+      </div>
+      <p class="hint">
+        <strong>Doğa Tahmin:</strong> Mevsimsel/organik denge ve komşu sıkışmasını azaltan ağırlıklandırma. ·
+        <strong>Takip Tahmin:</strong> Kayıtlı çekiliş ve kupon frekans ağırlıkları.
+      </p>
+
+      <div class="multi-bar" aria-label="Çoklu Kolon Üretimi">
+        <div class="multi-count-group" role="group" aria-label="Kolon sayısı">
+          <button type="button" class="count-pill" data-count="3">3 Kolon</button>
+          <button type="button" class="count-pill active" data-count="5">5 Kolon</button>
+          <button type="button" class="count-pill" data-count="10">10 Kolon</button>
+        </div>
+        <button id="generateMultiBtn" class="cherry" type="button">🎲 Çoklu Kolon Üret</button>
+        <button id="saveAllMultiBtn" type="button">Tümünü Kaydet</button>
+        <button id="copyAllMultiBtn" type="button">Tümünü Kopyala</button>
+      </div>
+
+      <div class="lucky-bar">
+        <input id="luckyInput" type="number" min="1" max="60" placeholder="Şanslı no (1-60)" />
+        <button id="addLuckyBtn" type="button">Şanslı Ekle</button>
+        <button id="clearLuckyBtn" class="soft-del" type="button">Şanslıları Temizle</button>
+        <span id="luckyCountText" class="hint" style="margin:0 0 0 auto;font-weight:700;">0 / 5 şanslı</span>
+      </div>
+      <div id="luckyChips" class="lucky-chips"></div>
+
+      <div class="ban-bar">
+        <input id="banInput" type="number" min="1" max="60" placeholder="Hariç no (1-60)" />
+        <button id="addBanBtn" type="button">Kara Listeye Ekle</button>
+        <button id="clearBanBtn" class="soft-del" type="button">Kara Listeyi Temizle</button>
+        <span id="banCountText" class="hint" style="margin:0 0 0 auto;font-weight:700;">0 hariç tutulan</span>
+      </div>
+      <div id="banChips" class="ban-chips"></div>
+
+      <div class="board-mode-bar" role="group" aria-label="Tahta seçim modu">
+        <span class="hint" style="margin:0;font-weight:700;">Tahta Tıklama Modu:</span>
+        <button type="button" id="modeLuckyBtn" class="board-mode-pill active-lucky">★ Şanslı Kilitle</button>
+        <button type="button" id="modeBanBtn" class="board-mode-pill">🚫 Kara Liste (Hariç Tut)</button>
+      </div>
+      <div id="boardGrid" class="board-grid" aria-label="1-60 Numara Tahtası"></div>
+
+      <div class="coupon-box">
+        <div class="panel-head" style="margin-bottom:0;">
+          <div>
+            <strong id="couponTitle">Aktif Kupon</strong>
+            <div id="couponMeta" class="hint" style="margin:0;">Henüz tahmin üretilmedi</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="saveCouponBtn" class="cherry" type="button">Kuponu Kaydet</button>
+            <button id="copyCouponBtn" type="button">Kopyala</button>
+          </div>
+        </div>
+        <div id="couponBalls" class="balls"></div>
+        <div class="legend">
+          <span class="l-lucky">Şanslı Numara (Sabit)</span>
+          <span class="l-pred">Tahmin Edilen Numara</span>
+          <span class="l-ban">Kara Liste (Hariç)</span>
+        </div>
+        <div class="metrics" id="couponMetrics"></div>
+      </div>
+
+      <div id="multiSection" style="margin-top:14px;display:none;">
+        <div class="panel-head" style="margin-bottom:6px;">
+          <h2 id="multiTitle">Çoklu Kolonlar &amp; Çakışma Analizi</h2>
+          <span id="multiSummaryBadge" class="overlap-pill"></span>
+        </div>
+        <div class="metrics" id="multiMetrics"></div>
+        <div id="multiColumnsList" class="columns-list"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Firebase ve Cloudflare Bildirim Senkronizasyonu">
+      <div class="panel-head">
+        <h2>Firebase Veri, 23:30 Sync &amp; Cloudflare Bildirim</h2>
+        <span class="schedule-pill">⏰ Çekiliş: Salı · Perşembe · Pazar 21:30 · Kontrol/Sync: 23:30</span>
+      </div>
+      <p class="hint">
+        Çekiliş günlerinde (Salı, Perşembe, Pazar 21:30) 2 saat sonra <strong>23:30</strong>'da çekiliş sonucu kontrol edilir, Firebase'e aktarılır ve yeni sonuç gelirse tarayıcı/Cloudflare Worker bildirimi gönderilir.
+      </p>
+      <div class="grid-2">
+        <label class="field">Firebase Database URL (Realtime DB)
+          <input id="fbDbUrl" type="url" placeholder="https://proje-default-rtdb.firebaseio.com" />
+        </label>
+        <label class="field">Firebase Path
+          <input id="fbPath" type="text" placeholder="superloto_doga_takip" />
+        </label>
+        <label class="field">Firebase Auth / Secret (İsteğe bağlı)
+          <input id="fbAuth" type="text" placeholder="auth token veya boş bırakın" />
+        </label>
+        <label class="field">Çekiliş Sonucu Kaynağı JSON/API URL (İsteğe bağlı)
+          <input id="drawFeedUrl" type="url" placeholder="https://.../api/superloto-latest" />
+        </label>
+        <label class="field">Cloudflare Bildirim Webhook / Worker URL (İsteğe bağlı)
+          <input id="cfNotifyUrl" type="url" placeholder="https://loto-notify.sen.workers.dev/notify" />
+        </label>
+        <label class="field">Cloudflare Bildirim Anahtarı / Topic (İsteğe bağlı)
+          <input id="cfNotifyToken" type="text" placeholder="bearer token veya topic" />
+        </label>
+      </div>
+      <div class="mode-toolbar" style="margin-bottom:10px;">
+        <button id="saveFbBtn" class="primary" type="button">Ayarları Kaydet</button>
+        <button id="syncNowBtn" class="cherry" type="button">Şimdi Kontrol Et &amp; Aktar</button>
+        <button id="pullFbBtn" type="button">Firebase'den Çek</button>
+        <button id="enableNotifBtn" class="nature" type="button">🔔 Bildirim İzni Ver</button>
+        <button id="toggleNotifBtn" type="button">🔕 Bildirim: Açık</button>
+        <button id="testNotifBtn" class="primary" type="button">🧪 Bildirim Testi</button>
+        <button id="copyCronWorkerBtn" type="button">23:30 Cloudflare Worker Kodunu Kopyala</button>
+      </div>
+      <div id="fbStatusLog" class="firebase-log">Durum: Yapılandırılmadı · Bildirim: Kontrol edilmedi</div>
+    </section>
+
+    <section class="panel mustard-top" aria-label="Çekiliş Takibi">
+      <div class="panel-head">
+        <h2>Çekiliş Sonucu Ekle (Takip Motoru İçin)</h2>
+        <button id="clearHistoryBtn" class="soft-del" type="button">Kayıtları Sil</button>
+      </div>
+      <div class="check-row" id="drawInputs">
+        <input type="number" min="1" max="60" placeholder="N1" />
+        <input type="number" min="1" max="60" placeholder="N2" />
+        <input type="number" min="1" max="60" placeholder="N3" />
+        <input type="number" min="1" max="60" placeholder="N4" />
+        <input type="number" min="1" max="60" placeholder="N5" />
+        <input type="number" min="1" max="60" placeholder="N6" />
+        <button id="addDrawBtn" class="primary" type="button">Çekilişi Kaydet</button>
+      </div>
+      <div id="drawsSummary" class="hint" style="margin-top:10px;">Kayıtlı çekiliş: 0</div>
+    </section>
+
+    <section class="panel nature-top" aria-label="Kaydedilen Kuponlar">
+      <div class="panel-head">
+        <h2>Kaydedilen Kuponlar (<span id="savedCount">0</span>)</h2>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <p class="disclaimer">
+      Not: Bu uygulama eğlence ve istatistiksel/tematik simülasyon amaçlıdır; piyango sonuçları tamamen şansa bağlıdır.
+    </p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MIN_NUM = 1, MAX_NUM = 60, PICK_COUNT = 6, MAX_LUCKY = 5;
+    const DRAW_DAYS = new Set([0, 2, 4]); // Pazar, Salı, Perşembe
+    const DEFAULT_FB_PATH = "superloto_doga_takip";
+
+    const KEYS = {
+      lucky: "superloto_lucky_v1",
+      banned: "superloto_banned_v1",
+      saved: "superloto_saved_v1",
+      draws: "superloto_draws_v1",
+      dark: "superloto_dark_v1",
+      multiCount: "superloto_multi_count_v1",
+      fbConfig: "superloto_firebase_cfg_v2",
+      lastSyncDay: "superloto_last_sync_day_v2",
+      lastNotifiedDraw: "superloto_last_notified_draw_v1",
+      notifEnabled: "superloto_notif_enabled_v1"
+    };
+
+    function loadArr(key) {
+      try { const r = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(r) ? r : []; }
+      catch { return []; }
+    }
+    function saveArr(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    let luckyNumbers = loadArr(KEYS.lucky).filter(n => Number.isInteger(n) && n >= MIN_NUM && n <= MAX_NUM).slice(0, MAX_LUCKY);
+    let bannedNumbers = [...new Set(loadArr(KEYS.banned).filter(n => Number.isInteger(n) && n >= MIN_NUM && n <= MAX_NUM && !luckyNumbers.includes(n)))].sort((a, b) => a - b);
+    let boardClickMode = "lucky";
+    let savedCoupons = loadArr(KEYS.saved);
+    let draws = loadArr(KEYS.draws);
+    let multiCount = [3, 5, 10].includes(Number(localStorage.getItem(KEYS.multiCount))) ? Number(localStorage.getItem(KEYS.multiCount)) : 5;
+    let currentCoupon = { mode: "doga", numbers: [], lucky: [], createdAt: Date.now() };
+    let multiColumns = [];
+
+    function loadFbConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(KEYS.fbConfig) || "{}");
+        return {
+          dbUrl: String(cfg.dbUrl || "").trim().replace(/\/+$/, ""),
+          path: String(cfg.path || DEFAULT_FB_PATH).trim().replace(/^\/+|\/+$/g, "") || DEFAULT_FB_PATH,
+          auth: String(cfg.auth || "").trim(),
+          drawFeedUrl: String(cfg.drawFeedUrl || "").trim(),
+          cfNotifyUrl: String(cfg.cfNotifyUrl || "").trim(),
+          cfNotifyToken: String(cfg.cfNotifyToken || "").trim()
+        };
+      } catch {
+        return { dbUrl: "", path: DEFAULT_FB_PATH, auth: "", drawFeedUrl: "", cfNotifyUrl: "", cfNotifyToken: "" };
+      }
+    }
+    let fbConfig = loadFbConfig();
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2100);
+    }
+
+    function applyDark() {
+      const isDark = localStorage.getItem(KEYS.dark) === "1";
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("darkToggle").textContent = isDark ? "☀️ Gündüz" : "🌙 Gece";
+    }
+    document.getElementById("darkToggle").addEventListener("click", () => {
+      const next = document.body.classList.toggle("dark");
+      localStorage.setItem(KEYS.dark, next ? "1" : "0");
+      applyDark();
+    });
+
+    function syncMultiCountButtons() {
+      document.querySelectorAll(".count-pill").forEach(b => b.classList.toggle("active", Number(b.dataset.count) === multiCount));
+    }
+    document.querySelectorAll(".count-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        multiCount = Number(btn.dataset.count);
+        localStorage.setItem(KEYS.multiCount, String(multiCount));
+        syncMultiCountButtons();
+        generateMultiColumns(currentCoupon.mode, true);
+      });
+    });
+
+    function syncBoardModeButtons() {
+      document.getElementById("modeLuckyBtn").classList.toggle("active-lucky", boardClickMode === "lucky");
+      document.getElementById("modeBanBtn").classList.toggle("active-ban", boardClickMode === "ban");
+    }
+    document.getElementById("modeLuckyBtn").addEventListener("click", () => { boardClickMode = "lucky"; syncBoardModeButtons(); });
+    document.getElementById("modeBanBtn").addEventListener("click", () => { boardClickMode = "ban"; syncBoardModeButtons(); });
+
+    function handleBoardNumClick(num) {
+      if (boardClickMode === "ban") toggleBanned(num);
+      else toggleLucky(num);
+    }
+
+    function toggleBanned(num) {
+      const n = Number(num);
+      if (!Number.isInteger(n) || n < MIN_NUM || n > MAX_NUM) return showToast("1 ile 60 arasında bir numara girin.");
+      if (luckyNumbers.includes(n)) return showToast(`${n} şanslı listede kilitli.`);
+      const idx = bannedNumbers.indexOf(n);
+      if (idx >= 0) bannedNumbers.splice(idx, 1);
+      else { bannedNumbers.push(n); bannedNumbers.sort((a, b) => a - b); }
+      saveArr(KEYS.banned, bannedNumbers);
+      renderBanChips(); renderBoard();
+      if (currentCoupon.numbers.length) generatePrediction(currentCoupon.mode, false);
+      if (multiColumns.length) generateMultiColumns(currentCoupon.mode, false);
+    }
+
+    function toggleLucky(num) {
+      const n = Number(num);
+      if (!Number.isInteger(n) || n < MIN_NUM || n > MAX_NUM) return showToast("1 ile 60 arasında bir numara girin.");
+      if (bannedNumbers.includes(n)) return showToast(`${n} kara listede.`);
+      const idx = luckyNumbers.indexOf(n);
+      if (idx >= 0) luckyNumbers.splice(idx, 1);
+      else {
+        if (luckyNumbers.length >= MAX_LUCKY) return showToast(`En fazla ${MAX_LUCKY} şanslı numara ekleyebilirsiniz.`);
+        luckyNumbers.push(n); luckyNumbers.sort((a, b) => a - b);
+      }
+      saveArr(KEYS.lucky, luckyNumbers);
+      renderLuckyChips(); renderBoard();
+      if (currentCoupon.numbers.length) generatePrediction(currentCoupon.mode, false);
+      if (multiColumns.length) generateMultiColumns(currentCoupon.mode, false);
+    }
+
+    function renderLuckyChips() {
+      const wrap = document.getElementById("luckyChips");
+      document.getElementById("luckyCountText").textContent = `${luckyNumbers.length} / ${MAX_LUCKY} şanslı`;
+      wrap.innerHTML = luckyNumbers.length
+        ? luckyNumbers.map(n => `<span class="chip">★ ${n}<button type="button" onclick="toggleLucky(${n})">×</button></span>`).join("")
+        : `<span class="hint" style="margin:0;">Şanslı numara eklenmedi.</span>`;
+    }
+
+    function renderBanChips() {
+      const wrap = document.getElementById("banChips");
+      document.getElementById("banCountText").textContent = `${bannedNumbers.length} hariç tutulan`;
+      wrap.innerHTML = bannedNumbers.length
+        ? bannedNumbers.map(n => `<span class="chip ban">🚫 ${n}<button type="button" onclick="toggleBanned(${n})">×</button></span>`).join("")
+        : `<span class="hint" style="margin:0;">Hariç tutulan numara yok.</span>`;
+    }
+
+    function renderBoard() {
+      const predSet = new Set(currentCoupon.numbers);
+      const luckySet = new Set(luckyNumbers);
+      const banSet = new Set(bannedNumbers);
+      let html = "";
+      for (let n = MIN_NUM; n <= MAX_NUM; n++) {
+        const isLucky = luckySet.has(n);
+        const isBan = !isLucky && banSet.has(n);
+        const isPred = !isLucky && !isBan && predSet.has(n);
+        const cls = isLucky ? "num-btn lucky" : (isBan ? "num-btn banned" : (isPred ? "num-btn predicted" : "num-btn"));
+        html += `<button type="button" class="${cls}" onclick="handleBoardNumClick(${n})">${n}</button>`;
+      }
+      document.getElementById("boardGrid").innerHTML = html;
+    }
+
+    function computeFrequency() {
+      const freq = new Map();
+      for (let i = MIN_NUM; i <= MAX_NUM; i++) freq.set(i, 0);
+      draws.forEach(d => (d.numbers || []).forEach(n => freq.set(n, (freq.get(n) || 0) + 1)));
+      savedCoupons.forEach(c => (c.numbers || []).forEach(n => freq.set(n, (freq.get(n) || 0) + 0.35)));
+      return freq;
+    }
+
+    function scoreCandidate(n, mode, freqMap, chosen, usedAcrossColumns) {
+      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      let score = Math.random() * 12;
+      if (mode === "doga") score += Math.sin((n / MAX_NUM) * Math.PI * 2 + (dayOfYear % 30) * 0.2) * 4 + (n <= 40 ? 1.5 : 1.0);
+      else score += (freqMap.get(n) || 0) * 3.5;
+      for (const c of chosen) {
+        const diff = Math.abs(c - n);
+        if (diff === 1) score -= 3.5;
+        else if (diff <= 3) score -= 1.2;
+      }
+      if (usedAcrossColumns) score -= (usedAcrossColumns.get(n) || 0) * 2.1;
+      return score;
+    }
+
+    function buildSingleCoupon(mode, freqMap, usedAcrossColumns = null) {
+      const activeMode = mode === "takip" ? "takip" : "doga";
+      const locked = [...new Set(luckyNumbers)].slice(0, PICK_COUNT);
+      const needed = PICK_COUNT - locked.length;
+      const chosen = [...locked];
+      const banSet = new Set(bannedNumbers);
+      for (let k = 0; k < needed; k++) {
+        let bestNum = null, bestScore = -Infinity;
+        for (let n = MIN_NUM; n <= MAX_NUM; n++) {
+          if (chosen.includes(n) || banSet.has(n)) continue;
+          const s = scoreCandidate(n, activeMode, freqMap, chosen, usedAcrossColumns);
+          if (s > bestScore) { bestScore = s; bestNum = n; }
+        }
+        if (bestNum !== null) chosen.push(bestNum);
+      }
+      chosen.sort((a, b) => a - b);
+      return { mode: activeMode, numbers: chosen, lucky: locked, createdAt: Date.now() };
+    }
+
+    function generatePrediction(mode, notify = true) {
+      currentCoupon = buildSingleCoupon(mode, computeFrequency(), null);
+      renderCoupon(); renderBoard();
+      if (notify) showToast(`${currentCoupon.mode === "takip" ? "Takip" : "Doğa"} tahmin üretildi.`);
+    }
+
+    function computeOverlapStats(columns) {
+      if (!columns || columns.length < 2) return { avgOverlap: 0, overlapRate: 0, maxPairOverlap: 0, uniqueNumbersCount: columns?.[0]?.numbers?.length || 0, totalSlots: (columns?.length || 0) * PICK_COUNT, pairOverlaps: columns?.map(() => 0) || [] };
+      const pairCounts = [], rowMax = columns.map(() => 0);
+      for (let i = 0; i < columns.length; i++) {
+        const setA = new Set(columns[i].numbers);
+        for (let j = i + 1; j < columns.length; j++) {
+          const shared = columns[j].numbers.filter(n => setA.has(n)).length;
+          pairCounts.push(shared);
+          if (shared > rowMax[i]) rowMax[i] = shared;
+          if (shared > rowMax[j]) rowMax[j] = shared;
+        }
+      }
+      const avgOverlap = pairCounts.reduce((a, b) => a + b, 0) / pairCounts.length;
+      return {
+        avgOverlap,
+        overlapRate: Math.round((avgOverlap / PICK_COUNT) * 100),
+        maxPairOverlap: Math.max(...pairCounts),
+        uniqueNumbersCount: new Set(columns.flatMap(c => c.numbers)).size,
+        totalSlots: columns.length * PICK_COUNT,
+        pairOverlaps: rowMax
+      };
+    }
+
+    function generateMultiColumns(mode = currentCoupon.mode, notify = true) {
+      const activeMode = mode === "takip" ? "takip" : "doga";
+      const freqMap = computeFrequency();
+      const usedAcrossColumns = new Map();
+      const lockedSet = new Set(luckyNumbers);
+      multiColumns = [];
+      for (let i = 0; i < multiCount; i++) {
+        const col = buildSingleCoupon(activeMode, freqMap, usedAcrossColumns);
+        col.index = i + 1;
+        multiColumns.push(col);
+        for (const n of col.numbers) if (!lockedSet.has(n)) usedAcrossColumns.set(n, (usedAcrossColumns.get(n) || 0) + 1);
+      }
+      currentCoupon = { mode: activeMode, numbers: [...multiColumns[0].numbers], lucky: [...multiColumns[0].lucky], createdAt: Date.now() };
+      renderCoupon(); renderBoard(); renderMultiColumns();
+      if (notify) showToast(`${multiCount} kolon üretildi.`);
+    }
+
+    function renderMultiColumns() {
+      const section = document.getElementById("multiSection");
+      if (!multiColumns.length) { section.style.display = "none"; return; }
+      section.style.display = "block";
+      const stats = computeOverlapStats(multiColumns);
+      document.getElementById("multiTitle").textContent = `Çoklu Kolonlar (${multiColumns.length} Kolon)`;
+      const badge = document.getElementById("multiSummaryBadge");
+      badge.textContent = `Çakışma Oranı: %${stats.overlapRate}`;
+      badge.className = "overlap-pill" + (stats.overlapRate <= 25 ? " low" : "");
+      document.getElementById("multiMetrics").innerHTML = `
+        <div class="metric">Ortalama Çift Çakışması<strong>${stats.avgOverlap.toFixed(2)} / 6 (%${stats.overlapRate})</strong></div>
+        <div class="metric">En Yüksek Çift Çakışması<strong>${stats.maxPairOverlap} / 6</strong></div>
+        <div class="metric">Benzersiz Sayı Kapsamı<strong>${stats.uniqueNumbersCount} / ${stats.totalSlots}</strong></div>
+      `;
+      const luckySet = new Set(luckyNumbers);
+      document.getElementById("multiColumnsList").innerHTML = multiColumns.map((col, idx) => {
+        const rowOverlap = stats.pairOverlaps[idx] || 0;
+        const rowRate = Math.round((rowOverlap / PICK_COUNT) * 100);
+        return `<div class="column-row"><div class="column-top"><strong>Kolon ${col.index}</strong><span class="overlap-pill ${rowRate <= 33 ? "low" : ""}">Maks. çakışma: ${rowOverlap}/6 (%${rowRate})</span></div><div class="balls">${col.numbers.map(n => `<span class="ball ${luckySet.has(n) ? "lucky" : "predicted"}" style="width:38px;height:38px;font-size:14px;">${n}</span>`).join("")}</div></div>`;
+      }).join("");
+    }
+
+    function renderCoupon() {
+      const nums = currentCoupon.numbers || [];
+      const luckySet = new Set(currentCoupon.lucky || []);
+      document.getElementById("couponTitle").textContent = `Aktif Kupon · ${currentCoupon.mode === "takip" ? "Takip" : "Doğa"}`;
+      document.getElementById("couponMeta").textContent = nums.length ? `${luckySet.size} şanslı + ${nums.length - luckySet.size} tahmin` : "Henüz üretilmedi";
+      document.getElementById("couponBalls").innerHTML = nums.map(n => `<span class="ball ${luckySet.has(n) ? "lucky" : "predicted"}">${n}</span>`).join("");
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const odd = nums.filter(n => n % 2 === 1).length;
+      const maxMatch = draws.length ? Math.max(...draws.map(d => (d.numbers || []).filter(n => nums.includes(n)).length)) : 0;
+      document.getElementById("couponMetrics").innerHTML = `
+        <div class="metric">Toplam Değer<strong>${sum}</strong></div>
+        <div class="metric">Tek / Çift<strong>${odd} / ${nums.length - odd}</strong></div>
+        <div class="metric">En İyi Eşleşme<strong>${draws.length ? maxMatch + " / 6" : "Kayıt yok"}</strong></div>
+      `;
+    }
+
+    function saveCurrentCoupon() {
+      if (currentCoupon.numbers.length !== PICK_COUNT) return showToast("Önce tahmin üretin.");
+      savedCoupons.unshift({ id: "cp-" + Date.now(), mode: currentCoupon.mode, numbers: [...currentCoupon.numbers], lucky: [...currentCoupon.lucky], createdAt: new Date().toLocaleString("tr-TR") });
+      savedCoupons = savedCoupons.slice(0, 50);
+      saveArr(KEYS.saved, savedCoupons); renderHistory(); showToast("Kupon kaydedildi.");
+    }
+
+    function deleteCoupon(id) { savedCoupons = savedCoupons.filter(c => c.id !== id); saveArr(KEYS.saved, savedCoupons); renderHistory(); }
+
+    function renderHistory() {
+      document.getElementById("savedCount").textContent = savedCoupons.length;
+      const list = document.getElementById("historyList");
+      if (!savedCoupons.length) return (list.innerHTML = `<div class="hint" style="margin:0;">Henüz kaydedilmiş kupon yok.</div>`);
+      const luckySetDefault = new Set(luckyNumbers);
+      list.innerHTML = savedCoupons.map(c => {
+        const luckySet = new Set(c.lucky || luckySetDefault);
+        const bestHit = draws.length ? Math.max(...draws.map(d => (d.numbers || []).filter(n => c.numbers.includes(n)).length)) : null;
+        return `<div class="history-item"><div class="history-top"><div><span class="badge ${c.mode}">${c.mode === "takip" ? "📊 Takip" : "🌿 Doğa"}</span><span style="margin-left:6px;">${c.createdAt}</span>${bestHit !== null ? `<strong style="margin-left:8px;">En iyi: ${bestHit}/6</strong>` : ""}</div><button type="button" class="soft-del" style="padding:5px 10px;font-size:12px;" onclick="deleteCoupon('${c.id}')">Sil</button></div><div class="balls">${c.numbers.map(n => `<span class="ball ${luckySet.has(n) ? "lucky" : "predicted"}" style="width:38px;height:38px;font-size:14px;">${n}</span>`).join("")}</div></div>`;
+      }).join("");
+    }
+
+    function renderDrawsSummary() { document.getElementById("drawsSummary").textContent = `Kayıtlı çekiliş: ${draws.length}`; }
+
+    function setFbLog(msg) { document.getElementById("fbStatusLog").textContent = msg; }
+    function fillFbInputs() {
+      document.getElementById("fbDbUrl").value = fbConfig.dbUrl;
+      document.getElementById("fbPath").value = fbConfig.path;
+      document.getElementById("fbAuth").value = fbConfig.auth;
+      document.getElementById("drawFeedUrl").value = fbConfig.drawFeedUrl;
+      document.getElementById("cfNotifyUrl").value = fbConfig.cfNotifyUrl;
+      document.getElementById("cfNotifyToken").value = fbConfig.cfNotifyToken;
+    }
+    function buildFirebaseUrl() {
+      if (!fbConfig.dbUrl) return "";
+      const u = new URL(`${fbConfig.dbUrl}/${fbConfig.path}.json`);
+      if (fbConfig.auth) u.searchParams.set("auth", fbConfig.auth);
+      return u.toString();
+    }
+    function getLocalDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    let notifEnabled = localStorage.getItem(KEYS.notifEnabled) !== "0";
+
+    function syncNotifToggleButton() {
+      const btn = document.getElementById("toggleNotifBtn");
+      if (!btn) return;
+      if (notifEnabled) {
+        btn.textContent = "🔔 Bildirim: Açık";
+        btn.classList.add("active");
+      } else {
+        btn.textContent = "🔕 Bildirim: Kapalı";
+        btn.classList.remove("active");
+      }
+    }
+
+    async function sendDrawNotification(draw, options = {}) {
+      const { force = false, isTest = false } = options;
+      if (!notifEnabled && !force) {
+        if (isTest) showToast("Bildirimler kapalı. Önce Bildirim: Açık yapın.");
+        return;
+      }
+
+      const signature = draw.numbers.join("-");
+      const lastNotified = localStorage.getItem(KEYS.lastNotifiedDraw);
+      if (!force && lastNotified === signature) return;
+
+      const bestHit = savedCoupons.length
+        ? Math.max(...savedCoupons.map(c => (c.numbers || []).filter(n => draw.numbers.includes(n)).length))
+        : 0;
+      const titleText = isTest ? "Süper Loto Bildirim Testi" : "Süper Loto Yeni Çekiliş Sonucu";
+      const bodyText = `Numaralar: ${draw.numbers.join(" - ")}${savedCoupons.length ? ` · En iyi eşleşme: ${bestHit}/6` : ""}`;
+
+      let browserSent = false;
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(titleText, { body: bodyText });
+          browserSent = true;
+        } catch {}
+      }
+
+      let cfSent = false;
+      if (fbConfig.cfNotifyUrl) {
+        try {
+          const headers = { "Content-Type": "application/json" };
+          if (fbConfig.cfNotifyToken) headers["Authorization"] = `Bearer ${fbConfig.cfNotifyToken}`;
+          const res = await fetch(fbConfig.cfNotifyUrl, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              title: titleText,
+              body: bodyText,
+              draw,
+              bestHit,
+              path: fbConfig.path,
+              test: isTest
+            })
+          });
+          cfSent = res.ok;
+        } catch {}
+      }
+
+      if (!isTest) {
+        localStorage.setItem(KEYS.lastNotifiedDraw, signature);
+      }
+
+      if (isTest) {
+        const parts = [];
+        parts.push(browserSent ? "Tarayıcı bildirimi gönderildi" : "Tarayıcı izni yok/kapalı");
+        if (fbConfig.cfNotifyUrl) parts.push(cfSent ? "Cloudflare webhook OK" : "Cloudflare webhook hata");
+        setFbLog(`Test sonucu: ${parts.join(" · ")} (${signature})`);
+        showToast(parts.join(" · "));
+      } else {
+        showToast(`Yeni çekiliş bildirimi: ${signature}`);
+      }
+    }
+
+    async function syncToFirebase(reason = "manual") {
+      if (!fbConfig.dbUrl) return showToast("Önce Firebase Database URL girin.");
+      setFbLog(`23:30 kontrol & Firebase aktarımı (${reason})...`);
+      let newDraw = null;
+
+      if (fbConfig.drawFeedUrl) {
+        try {
+          const r = await fetch(fbConfig.drawFeedUrl, { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            const raw = Array.isArray(j?.numbers) ? j.numbers : (Array.isArray(j?.latest?.numbers) ? j.latest.numbers : []);
+            const nums = [...new Set(raw.map(Number).filter(n => Number.isInteger(n) && n >= MIN_NUM && n <= MAX_NUM))].slice(0, PICK_COUNT).sort((a, b) => a - b);
+            if (nums.length === PICK_COUNT && !draws.some(d => d.numbers.join(",") === nums.join(","))) {
+              newDraw = { id: "dr-" + getLocalDateKey(), numbers: nums, date: String(j?.drawDate || new Date().toLocaleDateString("tr-TR")) };
+              draws.unshift(newDraw);
+              draws = draws.slice(0, 100);
+              saveArr(KEYS.draws, draws);
+              renderDrawsSummary(); renderHistory(); renderCoupon();
+            }
+          }
+        } catch {}
+      }
+
+      try {
+        const res = await fetch(buildFirebaseUrl(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            reason,
+            schedule: { days: ["Sali", "Persembe", "Pazar"], drawTime: "21:30", checkTime: "23:30" },
+            luckyNumbers, bannedNumbers, draws, savedCoupons, multiColumns, currentCoupon
+          })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        localStorage.setItem(KEYS.lastSyncDay, getLocalDateKey());
+        if (newDraw) await sendDrawNotification(newDraw);
+        setFbLog(`Firebase aktarıldı (${new Date().toLocaleTimeString("tr-TR")} · ${reason})${newDraw ? " · Yeni sonuç bildirildi." : "."}`);
+        showToast("Firebase güncellendi.");
+      } catch (e) { setFbLog(`Firebase hatası: ${e?.message || "hata"}`); }
+    }
+
+    async function pullFromFirebase() {
+      if (!fbConfig.dbUrl) return showToast("Önce Firebase Database URL girin.");
+      try {
+        const res = await fetch(buildFirebaseUrl(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data) return;
+        const prevTop = draws[0]?.numbers?.join(",") || "";
+        if (Array.isArray(data.luckyNumbers)) { luckyNumbers = data.luckyNumbers.slice(0, MAX_LUCKY); saveArr(KEYS.lucky, luckyNumbers); }
+        if (Array.isArray(data.bannedNumbers)) { bannedNumbers = data.bannedNumbers; saveArr(KEYS.banned, bannedNumbers); }
+        if (Array.isArray(data.draws)) { draws = data.draws.slice(0, 100); saveArr(KEYS.draws, draws); }
+        if (Array.isArray(data.savedCoupons)) { savedCoupons = data.savedCoupons.slice(0, 50); saveArr(KEYS.saved, savedCoupons); }
+        renderLuckyChips(); renderBanChips(); renderBoard(); renderDrawsSummary(); renderHistory(); renderCoupon();
+        const nextTop = draws[0]?.numbers?.join(",") || "";
+        if (nextTop && nextTop !== prevTop) await sendDrawNotification(draws[0]);
+        setFbLog(`Firebase'den çekildi (${new Date().toLocaleTimeString("tr-TR")}).`);
+        showToast("Firebase verileri yüklendi.");
+      } catch (e) { setFbLog(`Okuma hatası: ${e?.message || "hata"}`); }
+    }
+
+    function checkScheduled2330Sync() {
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      // Salı (2), Perşembe (4), Pazar (0) akşamı 21:30 çekilişinden 2 saat sonra 23:30–23:55 penceresi
+      if (DRAW_DAYS.has(now.getDay()) && now.getHours() === 23 && now.getMinutes() >= 30 && now.getMinutes() <= 55) {
+        if (localStorage.getItem(KEYS.lastSyncDay) !== todayKey) {
+          syncToFirebase("auto-23:30-post-draw");
+        }
+      }
+    }
+
+    // Olaylar
+    document.getElementById("addLuckyBtn").addEventListener("click", () => { const i = document.getElementById("luckyInput"); toggleLucky(i.value); i.value = ""; });
+    document.getElementById("luckyInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("addLuckyBtn").click(); });
+    document.getElementById("clearLuckyBtn").addEventListener("click", () => { luckyNumbers = []; saveArr(KEYS.lucky, luckyNumbers); renderLuckyChips(); renderBoard(); });
+    document.getElementById("addBanBtn").addEventListener("click", () => { const i = document.getElementById("banInput"); toggleBanned(i.value); i.value = ""; });
+    document.getElementById("banInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("addBanBtn").click(); });
+    document.getElementById("clearBanBtn").addEventListener("click", () => { bannedNumbers = []; saveArr(KEYS.banned, bannedNumbers); renderBanChips(); renderBoard(); });
+    document.getElementById("predictDogaBtn").addEventListener("click", () => generatePrediction("doga", true));
+    document.getElementById("predictTakipBtn").addEventListener("click", () => generatePrediction("takip", true));
+    document.getElementById("generateMultiBtn").addEventListener("click", () => generateMultiColumns(currentCoupon.mode, true));
+    document.getElementById("saveAllMultiBtn").addEventListener("click", () => {
+      if (!multiColumns.length) return showToast("Önce çoklu kolon üretin.");
+      const nowStr = new Date().toLocaleString("tr-TR");
+      savedCoupons = [...multiColumns.map((c, i) => ({ id: "cp-" + Date.now() + "-" + i, mode: c.mode, numbers: [...c.numbers], lucky: [...c.lucky], createdAt: nowStr })), ...savedCoupons].slice(0, 50);
+      saveArr(KEYS.saved, savedCoupons); renderHistory(); showToast(`${multiColumns.length} kolon kaydedildi.`);
+    });
+    document.getElementById("copyAllMultiBtn").addEventListener("click", async () => {
+      if (!multiColumns.length) return showToast("Önce çoklu kolon üretin.");
+      const stats = computeOverlapStats(multiColumns);
+      const txt = multiColumns.map(c => `Kolon ${c.index}: ${c.numbers.join(" - ")}`).join("\n") + `\nOrt. çakışma: %${stats.overlapRate}`;
+      try { await navigator.clipboard.writeText(txt); showToast("Kopyalandı."); } catch {}
+    });
+    document.getElementById("saveCouponBtn").addEventListener("click", saveCurrentCoupon);
+    document.getElementById("copyCouponBtn").addEventListener("click", async () => {
+      if (!currentCoupon.numbers.length) return;
+      try { await navigator.clipboard.writeText(currentCoupon.numbers.join(" - ")); showToast("Kopyalandı."); } catch {}
+    });
+    document.getElementById("addDrawBtn").addEventListener("click", async () => {
+      const inputs = [...document.querySelectorAll("#drawInputs input")];
+      const unique = [...new Set(inputs.map(i => Number(i.value)).filter(n => Number.isInteger(n) && n >= MIN_NUM && n <= MAX_NUM))].sort((a, b) => a - b);
+      if (unique.length !== PICK_COUNT) return showToast("1–60 arasında 6 farklı numara girin.");
+      const newDraw = { id: "dr-" + Date.now(), numbers: unique, date: new Date().toLocaleDateString("tr-TR") };
+      draws.unshift(newDraw); draws = draws.slice(0, 100); saveArr(KEYS.draws, draws); inputs.forEach(i => (i.value = ""));
+      renderDrawsSummary(); renderHistory(); renderCoupon();
+      await sendDrawNotification(newDraw);
+    });
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => { draws = []; saveArr(KEYS.draws, draws); renderDrawsSummary(); renderHistory(); renderCoupon(); });
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ luckyNumbers, bannedNumbers, draws, savedCoupons, multiColumns }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "super-loto-takip.json"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    const impEl = document.getElementById("importJsonInput");
+    document.getElementById("importJsonBtn").addEventListener("click", () => impEl.click());
+    impEl.addEventListener("change", async () => {
+      const f = impEl.files?.[0]; if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (Array.isArray(d.luckyNumbers)) { luckyNumbers = d.luckyNumbers.slice(0, MAX_LUCKY); saveArr(KEYS.lucky, luckyNumbers); }
+        if (Array.isArray(d.bannedNumbers)) { bannedNumbers = d.bannedNumbers; saveArr(KEYS.banned, bannedNumbers); }
+        if (Array.isArray(d.draws)) { draws = d.draws.slice(0, 100); saveArr(KEYS.draws, draws); }
+        if (Array.isArray(d.savedCoupons)) { savedCoupons = d.savedCoupons.slice(0, 50); saveArr(KEYS.saved, savedCoupons); }
+        renderLuckyChips(); renderBanChips(); renderBoard(); renderDrawsSummary(); renderHistory(); generatePrediction(currentCoupon.mode, false);
+        showToast("JSON yüklendi.");
+      } catch { showToast("Geçersiz JSON."); } finally { impEl.value = ""; }
+    });
+    document.getElementById("saveFbBtn").addEventListener("click", () => {
+      fbConfig = {
+        dbUrl: document.getElementById("fbDbUrl").value.trim().replace(/\/+$/, ""),
+        path: (document.getElementById("fbPath").value.trim() || DEFAULT_FB_PATH).replace(/^\/+|\/+$/g, ""),
+        auth: document.getElementById("fbAuth").value.trim(),
+        drawFeedUrl: document.getElementById("drawFeedUrl").value.trim(),
+        cfNotifyUrl: document.getElementById("cfNotifyUrl").value.trim(),
+        cfNotifyToken: document.getElementById("cfNotifyToken").value.trim()
+      };
+      saveArr(KEYS.fbConfig, fbConfig);
+      setFbLog(fbConfig.dbUrl ? `Firebase hazır: ${fbConfig.dbUrl}/${fbConfig.path}` : "Durum: Temizlendi");
+      showToast("Ayarlar kaydedildi.");
+    });
+    document.getElementById("syncNowBtn").addEventListener("click", () => syncToFirebase("manual"));
+    document.getElementById("pullFbBtn").addEventListener("click", () => pullFromFirebase());
+    document.getElementById("enableNotifBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast("Tarayıcı bildirim desteklemiyor.");
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "Bildirim izni verildi." : "Bildirim izni verilmedi.");
+    });
+    document.getElementById("toggleNotifBtn").addEventListener("click", () => {
+      notifEnabled = !notifEnabled;
+      localStorage.setItem(KEYS.notifEnabled, notifEnabled ? "1" : "0");
+      syncNotifToggleButton();
+      showToast(notifEnabled ? "Bildirimler açıldı." : "Bildirimler kapatıldı.");
+    });
+    document.getElementById("testNotifBtn").addEventListener("click", async () => {
+      const sampleNums = (currentCoupon.numbers && currentCoupon.numbers.length === PICK_COUNT)
+        ? [...currentCoupon.numbers]
+        : [7, 14, 23, 35, 44, 58];
+      await sendDrawNotification(
+        { id: "test-" + Date.now(), numbers: sampleNums, date: new Date().toLocaleDateString("tr-TR") },
+        { force: true, isTest: true }
+      );
+    });
+    document.getElementById("copyCronWorkerBtn").addEventListener("click", async () => {
+      // Türkiye (UTC+3) 23:30 = UTC 20:30 -> Cron: 30 20 * * 0,2,4
+      const code = `export default {\n  async scheduled(event, env, ctx) {\n    const res = await fetch(env.DRAW_FEED_URL, { cf: { cacheTtl: 0 } });\n    const data = await res.json();\n    if (env.FIREBASE_DB_URL) {\n      const auth = env.FIREBASE_AUTH ? \`?auth=\${env.FIREBASE_AUTH}\` : "";\n      await fetch(\`\${env.FIREBASE_DB_URL}/\${env.FIREBASE_PATH || "superloto_doga_takip"}/latest_draw.json\${auth}\`, {\n        method: "PUT",\n        headers: { "Content-Type": "application/json" },\n        body: JSON.stringify({ checkedAt: new Date().toISOString(), data })\n      });\n    }\n    if (env.CF_NOTIFY_WEBHOOK) {\n      await fetch(env.CF_NOTIFY_WEBHOOK, {\n        method: "POST",\n        headers: { "Content-Type": "application/json" },\n        body: JSON.stringify({ title: "Süper Loto 23:30 Kontrol", data })\n      });\n    }\n  }\n};`;
+      try { await navigator.clipboard.writeText(code); showToast("23:30 Worker kodu kopyalandı."); } catch {}
+    });
+
+    // Başlangıç
+    applyDark(); syncMultiCountButtons(); syncBoardModeButtons(); syncNotifToggleButton();
+    renderLuckyChips(); renderBanChips(); renderDrawsSummary();
+    generatePrediction("doga", false); renderHistory(); fillFbInputs();
+    if (fbConfig.dbUrl) {
+      setFbLog(`Firebase hazır: ${fbConfig.dbUrl}/${fbConfig.path}`);
+      pullFromFirebase();
+    }
+    checkScheduled2330Sync(); setInterval(checkScheduled2330Sync, 60000);
+  </script>
+</body>
+</html>
